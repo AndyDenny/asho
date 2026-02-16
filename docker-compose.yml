@@ -7,6 +7,8 @@ services:
       - 8081:80
   db:
     image: mysql:latest
+    expose:
+      - 3306
     volumes:
       - db:/var/lib/mysql/
     environment:
@@ -15,16 +17,17 @@ services:
       - MYSQL_USER=uasho
       - MYSQL_PASSWORD=1212
   phpmyadmin:
+    restart: "no"
     image: phpmyadmin
-    restart: always
     ports:
       - 8080:80
     environment:
       - PMA_HOST=db
     depends_on:
-      - db
+      - db    
 volumes:
   db:
+
 
 
         

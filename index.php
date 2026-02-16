@@ -1,6 +1,8 @@
 <?php
 require_once "functions.php";
 use classes\First;
+use classes\Main\LinkGenerator;
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,6 +20,11 @@ use classes\First;
 <body>
 <header>
 </header>
+<?
+$newLink = new LinkGenerator(3);
+$as = 'new method - ' . $newLink->getLink();
+echo $as;
+?>
 <content>
     <div class="container">
         <div class="row">
@@ -46,3 +53,43 @@ use classes\First;
 </footer>
 </body>
 </html>
+<?php
+
+interface ITile
+{
+    public function growGrass();
+}
+
+class SandTile implements ITile
+{
+    public function growGrass(): void
+    {
+        echo "no grass on sand";
+    }
+}
+
+class DirtTile implements ITile
+{
+    public function growGrass(): void
+    {
+        echo "grass is grow in normal speed";
+    }
+}
+
+class Tile
+{
+    public function __construct(public ITile $tile) {}
+
+    public function grass(): void
+    {
+        $this->tile->growGrass();
+    }
+}
+$myTile = new Tile(new SandTile());
+$myTile->grass();
+
+abstract class ATile
+{
+    public $te;
+
+}

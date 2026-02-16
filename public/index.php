@@ -6,6 +6,6 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/functions.php";
 new App();
 
 
-echo '<pre>';
-var_dump($_SERVER);
-echo '</pre>';
+//echo '<pre>';
+//var_dump($_SERVER);
+//echo '</pre>';
