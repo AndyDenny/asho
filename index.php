@@ -21,9 +21,11 @@ use classes\Main\LinkGenerator;
 <header>
 </header>
 <?
-$newLink = new LinkGenerator(3);
+$newLink = new LinkGenerator();
 $as = 'new method - ' . $newLink->getLink();
 echo $as;
+//file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/users.txt',"user1\n user2\n", FILE_APPEND);
+//Warning: file_put_contents(/var/www/html/ users.txt): Failed to open stream: Permission denied in /var/www/html/index.php on line 27
 ?>
 <content>
     <div class="container">
