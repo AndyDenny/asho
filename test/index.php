@@ -12,5 +12,6 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/functions.php";?>
 if (isset($_POST['testInput'])) {
     $str = new \Validator($_POST['testInput']);
     $str = $str->isValidInputString();
+    var_dump($str);
 }
-var_dump($str);
+

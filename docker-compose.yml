@@ -1,33 +1,50 @@
+version: '3.8'
 services:
   php:
-    build: ./docker/php
+    build: 
+        context: ./docker/php 
+        args:
+        - UID=${UID:-1000}  # Берем из переменной окружения UID, иначе 1000
+        - GID=${GID:-1000}  # То же для GID
     volumes:
       - ./:/var/www/html/
+    container_name: php
     ports:
-      - 8081:80
+      - "8081:80"
+    depends_on:
+    - db
+    networks:
+      - app-network
   db:
     image: mysql:latest
-    expose:
-      - 3306
+    container_name: mysql_db
+    ports:
+      - "3306:3306"
     volumes:
-      - db:/var/lib/mysql/
+      - db_data:/var/lib/mysql/
     environment:
       - MYSQL_ROOT_PASSWORD=123
       - MYSQL_DATABASE=asho
       - MYSQL_USER=uasho
       - MYSQL_PASSWORD=1212
+    networks:
+      - app-network
+      
   phpmyadmin:
-    restart: "no"
-    image: phpmyadmin
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
     ports:
-      - 8080:80
+      - "8080:80"
     environment:
       - PMA_HOST=db
+      - PMA_PORT=3306
+      - UPLOAD_LIMIT=100M      
     depends_on:
-      - db    
+      - db
+
+networks:
+  app-network:
+    driver: bridge
+
 volumes:
-  db:
-
-
-
-        
+  db_data:      

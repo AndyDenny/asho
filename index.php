@@ -1,6 +1,5 @@
 <?php
 require_once "functions.php";
-use classes\First;
 use classes\Main\LinkGenerator;
 
 ?>
@@ -23,9 +22,32 @@ use classes\Main\LinkGenerator;
 <?
 $newLink = new LinkGenerator();
 $as = 'new method - ' . $newLink->getLink();
-echo $as;
-//file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/users.txt',"user1\n user2\n", FILE_APPEND);
-//Warning: file_put_contents(/var/www/html/ users.txt): Failed to open stream: Permission denied in /var/www/html/index.php on line 27
+echo $as . "<br>";
+//phpinfo();
+new \classes\Main\App();
+
+//dd($_SERVER);
+
+$servername = "mysql_db"; // Имя сервиса MySQL из docker-compose.yml
+$username = "root";
+$password = "123";
+$database = "asho";
+
+// Создание подключения
+$conn = new mysqli($servername, $username, $password, $database);
+
+// Проверка подключения
+if ($conn->connect_error) {
+    die("Ошибка подключения: " . $conn->connect_error);
+}
+
+$stmt = $conn->prepare("SELECT role_name FROM roles_table");
+$stmt->execute();
+$stmt->bind_result($role);
+$stmt->fetch();
+$stmt->close();
+dd($role,false);
+
 ?>
 <content>
     <div class="container">
@@ -56,7 +78,7 @@ echo $as;
 </body>
 </html>
 <?php
-
+/*
 interface ITile
 {
     public function growGrass();
@@ -88,10 +110,4 @@ class Tile
     }
 }
 $myTile = new Tile(new SandTile());
-$myTile->grass();
-
-abstract class ATile
-{
-    public $te;
-
-}
+$myTile->grass();*/
