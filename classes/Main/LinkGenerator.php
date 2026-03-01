@@ -1,7 +1,7 @@
 <?php
 
 namespace classes\Main;
-
+use classes\Main\ConnectDB;
 class LinkGenerator
 {
 
@@ -13,16 +13,19 @@ class LinkGenerator
         $this->generateLink($this->iLinkLength);
         $this->checkExistingLink($this->sGeneratedLink);
     }
-    private function getExistingLink(string $sLink = '') {
+    public function getExistingShortLink(string $sLink = '') {
+        $connection = new ConnectDB();
+        $result = $connection->getConnection()->execute_query('SELECT id FROM `links_table` WHERE `link_short_content` = ?', [$sLink]);
 //        get already generated link from DB
 //        connect to DB
 //        SELECT $sLink FROM link_table;
-//      return result;
-        return false; // stub
+        $result = $result->fetch_assoc();
+        return $result; // stub
     }
     private function checkExistingLink($sLink):void {
-        $result = $this->getExistingLink($sLink);
+//        $result = $this->getExistingShortLink($sLink);
 //      if $result return 'true' then regenerate link
+        $result = false;
         if ($result) {
             $this->generateLink($this->iLinkLength);
         }

@@ -21,32 +21,13 @@ use classes\Main\LinkGenerator;
 </header>
 <?
 $newLink = new LinkGenerator();
-$as = 'new method - ' . $newLink->getLink();
+$as = 'new Link - ' . $newLink->getExistingShortLink();
 echo $as . "<br>";
-//phpinfo();
 new \classes\Main\App();
+$cc = new \classes\Main\ConnectDB();
+$qwe = $cc->getRoleById(2);
+dd($qwe['role_name'],false);
 
-//dd($_SERVER);
-
-$servername = "mysql_db"; // Имя сервиса MySQL из docker-compose.yml
-$username = "root";
-$password = "123";
-$database = "asho";
-
-// Создание подключения
-$conn = new mysqli($servername, $username, $password, $database);
-
-// Проверка подключения
-if ($conn->connect_error) {
-    die("Ошибка подключения: " . $conn->connect_error);
-}
-
-$stmt = $conn->prepare("SELECT role_name FROM roles_table");
-$stmt->execute();
-$stmt->bind_result($role);
-$stmt->fetch();
-$stmt->close();
-dd($role,false);
 
 ?>
 <content>
