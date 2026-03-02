@@ -1,7 +1,7 @@
 <?php
 require_once "functions.php";
 use classes\Main\LinkGenerator;
-
+use classes\Main\ConnectDB;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -21,10 +21,10 @@ use classes\Main\LinkGenerator;
 </header>
 <?
 $newLink = new LinkGenerator();
-$as = 'new Link - ' . $newLink->getExistingShortLink();
+$as = 'new Link - ' . $newLink->checkExistingShortLink("mq31k_3T");
 echo $as . "<br>";
 new \classes\Main\App();
-$cc = new \classes\Main\ConnectDB();
+$cc = new ConnectDB();
 $qwe = $cc->getRoleById(2);
 dd($qwe['role_name'],false);
 

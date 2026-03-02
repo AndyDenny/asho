@@ -2,16 +2,17 @@
 
 namespace classes\Main;
 
+use JetBrains\PhpStorm\NoReturn;
 use mysqli;
 
 class ConnectDB
 {
     private mysqli $conn;
+    #[NoReturn] public function __construct() {
+//     $path_to_settings = $_SERVER['DOCUMENT_ROOT'] . '/connection.php';
+//     $settings = file_exists($path_to_settings) ? require_once $path_to_settings : null;
 
-    public function __construct() {
-     $path_to_settings = $_SERVER['DOCUMENT_ROOT'] . '/connection.php';
-     $settings = file_exists($path_to_settings) ? require_once $path_to_settings : null;
-     $this->conn = new mysqli($settings["servername"], $settings["username"], $settings["password"], $settings["database"]);
+     $this->conn = new mysqli("mysql_db",  "root", "123", "asho");
      if ($this->conn->connect_error) {
          die("Ошибка подключения: " . $this->conn->connect_error);
      }
